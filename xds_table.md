@@ -4,6 +4,34 @@
 
 XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); space group as chosen by CORRECT and pointless (screw axes not always decided). CC1/2: `*` = significant at the 0.1 % level. Direct beam X Y: where the direct beam hits the detector, as refined by the final CORRECT step (DETECTOR COORDINATES (PIXELS) OF DIRECT BEAM in CORRECT.LP); this is not ORGX ORGY, the detector point closest to the crystal, which is the same only if the beam is normal to the detector. Empty if not integrated. ROTATION_AXIS is the one generate_XDS.INP writes; the remark says when ORGX ORGY or ROTATION_AXIS were not taken from the frame header. PDB values from the mmCIF of the entry.
 
+## How many data sets integrate with the defaults of generate_XDS.INP
+
+348 of the 413 processable data sets (84 %) integrated with the values generate_XDS.INP takes from the frame headers, unchanged. One line per data set (its best sweep); collection year from the first frame (406 data sets), else from the PDB entry (62, mostly data sets not downloaded).
+
+| outcome | ≤2005 | 2006–10 | 2011–15 | 2016–20 | 2021–26 | all |
+|---|---:|---:|---:|---:|---:|---:|
+| defaults | 23 | 36 | 86 | 91 | 112 | 348 |
+| header values corrected automatically | 3 | 6 | 5 | 6 | 2 | 22 |
+| header values corrected by hand | 1 | 2 | 3 | 0 | 2 | 8 |
+| other decisions by hand | 0 | 0 | 1 | 1 | 0 | 2 |
+| crystal (wrong lattice / other crystal form) | 0 | 1 | 6 | 4 | 9 | 20 |
+| deposit incomplete | 0 | 1 | 4 | 0 | 2 | 7 |
+| detector (APS SBC CCD) | 5 | 1 | 0 | 0 | 0 | 6 |
+| not data | 0 | 0 | 3 | 0 | 1 | 4 |
+| not downloaded | 1 | 2 | 5 | 26 | 17 | 51 |
+| **processable** (all but not data / not downloaded) | 32 | 47 | 105 | 102 | 127 | 413 |
+| **defaults, % of processable** | 72 | 77 | 82 | 89 | 88 | 84 |
+
+| detector | defaults | processable | % |
+|---|---:|---:|---:|
+| Pilatus | 128 | 136 | 94 |
+| Eiger | 52 | 60 | 87 |
+| MAR/Rayonix | 80 | 99 | 81 |
+| ADSC | 82 | 103 | 80 |
+| APS SBC | 0 | 6 | 0 |
+
+## All sweeps
+
 | entry | PDB | PDB space group | PDB cell (a b c / α β γ) | PDB resolution (Å) | XDS space group | XDS cell (a b c / α β γ) | XDS resolution (Å) | ISa | CC1/2 highest shell (%) (shell, Å) | direct beam X Y (pixels, refined) | remark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1m0b_1 | 1M0B | P 61 | 62.70 62.70 82.23 / 90 90 120 | 2.45 | P6122 (178) | 62.54 62.54 82.05 / 90 90 120 | 45.20-1.91 | 18.60 | 13.5* (2.02-1.91) | 1143.7 1137.7 | OSCILLATION_RANGE= 1.5 set by hand; point group differs from the PDB entry (XDS 622, PDB 6) |
